@@ -26,28 +26,25 @@ export function Envelope({ customMessage }: EnvelopeProps) {
 
   return (
     <div className="flex flex-col items-center gap-8">
-      {/* Envelope */}
       <div
         className="relative w-[340px] md:w-[480px] lg:w-[560px] cursor-pointer"
         style={{ perspective: "1200px" }}
       >
         {/* Letter that slides out */}
         <div
-          className={`absolute left-[5%] right-[5%] transition-all ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+          className={`absolute left-[8%] right-[8%] transition-all ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
             state === "open"
-              ? "duration-1000 -translate-y-[85%] opacity-100 z-30"
+              ? "duration-1000 -translate-y-[80%] opacity-100 z-30"
               : "duration-700 translate-y-0 opacity-0 z-10"
           }`}
-          style={{
-            top: "20%",
-          }}
+          style={{ top: "15%" }}
         >
           <div className="bg-[var(--paper)] rounded-sm shadow-2xl border border-[var(--border)]">
             <LetterContent visible={state === "open"} customMessage={customMessage} />
           </div>
         </div>
 
-        {/* Envelope body */}
+        {/* Envelope body (clickable area) */}
         <div
           className={`relative z-20 transition-transform duration-700 ${
             state === "open" ? "translate-y-0" : ""
@@ -64,28 +61,73 @@ export function Envelope({ customMessage }: EnvelopeProps) {
           }}
         >
           <svg
-            viewBox="0 0 560 380"
+            viewBox="0 0 560 360"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-auto drop-shadow-xl"
+            className="w-full h-auto filter drop-shadow-xl"
           >
-            {/* Envelope back */}
-            <rect x="0" y="60" width="560" height="320" rx="8" fill="var(--envelope)" />
+            {/* Envelope back rectangle */}
+            <rect
+              x="0"
+              y="0"
+              width="560"
+              height="360"
+              rx="12"
+              fill="var(--envelope)"
+            />
 
-            {/* Envelope liner pattern */}
-            <rect x="12" y="72" width="536" height="296" rx="4" fill="var(--envelope-liner)" opacity="0.3" />
+            {/* Inner liner */}
+            <rect
+              x="10"
+              y="10"
+              width="540"
+              height="340"
+              rx="8"
+              fill="var(--envelope-liner)"
+              opacity="0.15"
+            />
 
-            {/* Bottom flap (decorative triangles for depth) */}
-            <path d="M0 380 L280 220 L560 380 Z" fill="var(--envelope-dark)" />
-            <path d="M0 380 L280 240 L560 380 Z" fill="var(--envelope)" />
+            {/* Bottom fold (front face of envelope) */}
+            <path
+              d="M0 160 L280 340 L560 160 L560 360 Q560 360 548 360 L12 360 Q0 360 0 348 Z"
+              fill="var(--envelope)"
+            />
+            {/* Bottom fold highlight */}
+            <path
+              d="M8 168 L280 330 L552 168 L552 352 Q552 356 548 356 L12 356 Q8 356 8 352 Z"
+              fill="var(--envelope-dark)"
+              opacity="0.15"
+            />
 
-            {/* Left side fold */}
-            <path d="M0 60 L0 380 L280 240 Z" fill="var(--envelope)" opacity="0.9" />
-            {/* Right side fold */}
-            <path d="M560 60 L560 380 L280 240 Z" fill="var(--envelope-dark)" opacity="0.85" />
+            {/* Left inner fold */}
+            <path
+              d="M0 0 Q0 0 0 12 L0 348 Q0 360 12 360 L280 340 Z"
+              fill="var(--envelope)"
+              opacity="0.6"
+            />
+            {/* Right inner fold */}
+            <path
+              d="M560 0 Q560 0 560 12 L560 348 Q560 360 548 360 L280 340 Z"
+              fill="var(--envelope-dark)"
+              opacity="0.4"
+            />
+
+            {/* Front face: bottom triangle that overlaps */}
+            <path
+              d="M0 160 L280 350 L560 160 L560 348 Q560 360 548 360 L12 360 Q0 360 0 348 Z"
+              fill="var(--envelope)"
+            />
+            {/* Subtle shadow line along the fold */}
+            <path
+              d="M0 160 L280 350 L560 160"
+              stroke="var(--envelope-dark)"
+              strokeWidth="1"
+              opacity="0.25"
+              fill="none"
+            />
           </svg>
 
-          {/* Top flap - this opens */}
+          {/* Top flap - hinges from top, rotates open */}
           <div
             className="absolute top-0 left-0 right-0 z-30"
             style={{
@@ -95,6 +137,7 @@ export function Envelope({ customMessage }: EnvelopeProps) {
                   ? "rotateX(0deg)"
                   : "rotateX(180deg)",
               transition: "transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
+              backfaceVisibility: "hidden",
             }}
           >
             <svg
@@ -103,43 +146,53 @@ export function Envelope({ customMessage }: EnvelopeProps) {
               xmlns="http://www.w3.org/2000/svg"
               className="w-full h-auto"
             >
-              {/* Flap triangle */}
+              {/* Flap outer shape */}
               <path
-                d="M0 0 L280 180 L560 0 Z"
+                d="M0 0 Q0 0 12 0 L548 0 Q560 0 560 0 L280 190 Z"
                 fill="var(--envelope-dark)"
               />
+              {/* Flap inner highlight */}
               <path
-                d="M4 2 L280 170 L556 2 Z"
+                d="M8 4 L548 4 Q556 4 556 4 L280 180 Z"
                 fill="var(--envelope)"
                 opacity="0.7"
+              />
+              {/* Subtle fold line at the hinge */}
+              <line
+                x1="0" y1="1" x2="560" y2="1"
+                stroke="var(--envelope-dark)"
+                strokeWidth="2"
+                opacity="0.3"
               />
             </svg>
           </div>
 
-          {/* Wax seal */}
+          {/* Wax seal - sits on top of flap meeting point */}
           <div
             className={`absolute left-1/2 -translate-x-1/2 z-40 transition-all duration-500 ${
               state === "sealed"
-                ? "opacity-100 scale-100 top-[12%]"
-                : "opacity-0 scale-75 top-[5%]"
+                ? "opacity-100 scale-100"
+                : "opacity-0 scale-75"
             }`}
+            style={{ top: "38%" }}
           >
             <WaxSeal />
           </div>
         </div>
 
-        {/* "To: You" text on envelope */}
+        {/* "To" text on envelope front */}
         <div
           className={`absolute z-30 left-1/2 -translate-x-1/2 text-center transition-all duration-500 ${
             state === "sealed"
-              ? "opacity-100 bottom-[28%]"
-              : "opacity-0 bottom-[32%]"
+              ? "opacity-100"
+              : "opacity-0"
           }`}
+          style={{ bottom: "18%" }}
         >
           <p className="font-serif text-2xl md:text-3xl text-[var(--paper)] drop-shadow-md">
-            To: You
+            To: Aivan Sanchez
           </p>
-          <p className="font-sans text-sm text-[var(--paper)]/70 mt-1 font-light tracking-widest uppercase">
+          <p className="font-sans text-xs md:text-sm text-[var(--paper)]/70 mt-1 font-light tracking-widest uppercase">
             {"Happy Valentine's Day"}
           </p>
         </div>
