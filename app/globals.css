@@ -156,3 +156,16 @@
     opacity: 0;
   }
 }
+
+@keyframes gentle-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@utility animate-gentle-bounce {
+  animation: gentle-bounce 2s ease-in-out infinite;
+}
