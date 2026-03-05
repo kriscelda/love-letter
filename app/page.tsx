@@ -24,7 +24,7 @@ export default function Home() {
           February 14th
         </p>
         <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-primary text-balance leading-tight">
-          A Letter For You
+          A Letter For You, My Love
         </h1>
         <div className="flex items-center justify-center gap-4 mt-4">
           <span className="h-px w-12 bg-accent" />
@@ -39,6 +39,12 @@ export default function Home() {
           </svg>
           <span className="h-px w-12 bg-accent" />
         </div>
+        <p className="font-serif text-xl md:text-2xl text-primary/80 mt-5">
+          To: Aivan Sanchez
+        </p>
+        <p className="font-sans text-sm text-muted-foreground tracking-widest uppercase mt-1 font-light">
+          From: Kriscel
+        </p>
       </div>
 
       {/* Envelope */}

@@ -16,8 +16,8 @@ const dancingScript = Dancing_Script({
 })
 
 export const metadata: Metadata = {
-  title: 'A Letter For You',
-  description: 'A romantic Valentine\'s love letter just for you',
+  title: 'A Letter For You, My Love',
+  description: 'A romantic Valentine\'s love letter from Kriscel to Aivan Sanchez',
   generator: 'v0.app',
   icons: {
     icon: [

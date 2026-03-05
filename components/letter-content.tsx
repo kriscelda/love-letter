@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 
 const defaultLines = [
-  "My Dearest,",
+  "My Dearest Aivan Sanchez,",
   "",
   "Every moment with you feels like a page",
   "from the most beautiful love story",
@@ -22,7 +22,7 @@ const defaultLines = [
   "Happy Valentine\u2019s Day, my love.",
   "",
   "Forever & Always,",
-  "Your Valentine",
+  "Love, Kriscel",
 ]
 
 export function LetterContent({
