@@ -6,7 +6,11 @@ import { LetterContent } from "./letter-content"
 
 type EnvelopeState = "sealed" | "opening" | "open"
 
-export function Envelope() {
+interface EnvelopeProps {
+  customMessage?: string | null
+}
+
+export function Envelope({ customMessage }: EnvelopeProps) {
   const [state, setState] = useState<EnvelopeState>("sealed")
 
   const handleOpen = useCallback(() => {
@@ -39,7 +43,7 @@ export function Envelope() {
           }}
         >
           <div className="bg-[var(--paper)] rounded-sm shadow-2xl border border-[var(--border)]">
-            <LetterContent visible={state === "open"} />
+            <LetterContent visible={state === "open"} customMessage={customMessage} />
           </div>
         </div>
 

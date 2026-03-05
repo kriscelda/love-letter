@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-const letterLines = [
+const defaultLines = [
   "My Dearest,",
   "",
   "Every moment with you feels like a page",
@@ -25,8 +25,18 @@ const letterLines = [
   "Your Valentine",
 ]
 
-export function LetterContent({ visible }: { visible: boolean }) {
+export function LetterContent({
+  visible,
+  customMessage,
+}: {
+  visible: boolean
+  customMessage?: string | null
+}) {
   const [visibleLines, setVisibleLines] = useState(0)
+
+  const letterLines = customMessage
+    ? customMessage.split("\n")
+    : defaultLines
 
   useEffect(() => {
     if (!visible) {
@@ -45,13 +55,13 @@ export function LetterContent({ visible }: { visible: boolean }) {
     }, 120)
 
     return () => clearInterval(timer)
-  }, [visible])
+  }, [visible, letterLines.length])
 
   return (
     <div className="relative px-8 py-10 md:px-14 md:py-14">
       {/* Paper lines */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        {Array.from({ length: 24 }).map((_, i) => (
+        {Array.from({ length: Math.max(24, letterLines.length + 4) }).map((_, i) => (
           <div
             key={i}
             className="border-b border-[var(--accent)]/10"
@@ -69,7 +79,7 @@ export function LetterContent({ visible }: { visible: boolean }) {
       {/* Letter text */}
       <div className="relative z-10 ml-4 md:ml-8 space-y-0">
         {letterLines.map((line, index) => {
-          const isSignature = index >= letterLines.length - 3
+          const isSignature = index >= letterLines.length - 3 && line.trim() !== ""
           const isGreeting = index === 0
 
           return (

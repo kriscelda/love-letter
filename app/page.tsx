@@ -1,10 +1,22 @@
+"use client"
+
+import { useState } from "react"
 import { Envelope } from "@/components/envelope"
 import { FloatingHearts } from "@/components/floating-hearts"
+import { CursorSparkles } from "@/components/cursor-sparkles"
+import { MusicToggle } from "@/components/music-toggle"
+import { LetterEditor } from "@/components/letter-editor"
+import { Pen } from "lucide-react"
 
 export default function Home() {
+  const [customMessage, setCustomMessage] = useState<string | null>(null)
+  const [editorOpen, setEditorOpen] = useState(false)
+
   return (
     <main className="relative min-h-screen bg-background overflow-hidden flex flex-col items-center justify-center px-4 py-12">
       <FloatingHearts />
+      <CursorSparkles />
+      <MusicToggle />
 
       {/* Title */}
       <div className="relative z-10 text-center mb-10 md:mb-14">
@@ -31,15 +43,35 @@ export default function Home() {
 
       {/* Envelope */}
       <div className="relative z-10">
-        <Envelope />
+        <Envelope customMessage={customMessage} />
+      </div>
+
+      {/* Write your own button */}
+      <div className="relative z-10 mt-8">
+        <button
+          onClick={() => setEditorOpen(true)}
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-[var(--paper)] text-muted-foreground hover:text-primary hover:border-primary transition-all duration-300 font-sans text-sm tracking-wide shadow-md hover:shadow-lg"
+        >
+          <Pen className="w-4 h-4" />
+          Write your own letter
+        </button>
       </div>
 
       {/* Footer */}
-      <footer className="relative z-10 mt-16 text-center">
+      <footer className="relative z-10 mt-12 text-center">
         <p className="font-sans text-xs text-muted-foreground/60 tracking-widest uppercase">
-          Made with love
+          Click anywhere for hearts
         </p>
       </footer>
+
+      {/* Editor */}
+      {editorOpen && (
+        <LetterEditor
+          currentMessage={customMessage}
+          onSave={setCustomMessage}
+          onClose={() => setEditorOpen(false)}
+        />
+      )}
     </main>
   )
 }
