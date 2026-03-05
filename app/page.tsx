@@ -6,6 +6,7 @@ import { Envelope } from "@/components/envelope"
 import { FloatingHearts } from "@/components/floating-hearts"
 import { CursorSparkles } from "@/components/cursor-sparkles"
 import { MusicToggle } from "@/components/music-toggle"
+import { EncouragementGrid } from "@/components/encouragement-grid"
 
 type AppScreen = "intro" | "letter"
 
@@ -83,6 +84,9 @@ export default function Home() {
               Click anywhere for hearts
             </p>
           </footer>
+
+          {/* Encouragement Grid */}
+          <EncouragementGrid />
         </div>
       )}
     </main>
