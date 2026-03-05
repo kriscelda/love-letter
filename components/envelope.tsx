@@ -29,10 +29,10 @@ export function Envelope() {
       >
         {/* Letter that slides out */}
         <div
-          className={`absolute left-[5%] right-[5%] z-10 transition-all ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+          className={`absolute left-[5%] right-[5%] transition-all ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
             state === "open"
-              ? "duration-1000 -translate-y-[85%] opacity-100"
-              : "duration-700 translate-y-0 opacity-0"
+              ? "duration-1000 -translate-y-[85%] opacity-100 z-30"
+              : "duration-700 translate-y-0 opacity-0 z-10"
           }`}
           style={{
             top: "20%",
